@@ -29,7 +29,7 @@ export default function BookGrid({ search, genreId }) {
     axios
       .get(`${import.meta.env.VITE_API_URL}/books`, { params })
       .then((res) => {
-        if (!ignore) setBooks(res.data);
+        if (!ignore) setBooks(Array.isArray(res.data) ? res.data : res.data.data ?? []);
       })
       .catch((err) => {
         if (!ignore) {
