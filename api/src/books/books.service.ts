@@ -75,7 +75,13 @@ export class BooksService {
     await this.findOne(id);
     return this.prisma.book.delete({ where: { id } });
   }
-
+async findGenres() {
+  return this.prisma.genre.findMany({
+    orderBy: {
+      name: "asc",
+    },
+  });
+}
   private handlePrismaError(e: any): never {
     if (e?.code === "P2002") throw new ConflictException("A book with that ISBN already exists");
     if (e?.code === "P2003") throw new BadRequestException("genreId does not match an existing genre");
